@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gold Standard Roadshow | Free In-Person Evaluations for Coins, Gold, Silver and Jewelry</title>
+<meta name="description" content="Bring your coins, gold, silver, jewelry, watches and collectibles to a free evaluation event near you. No obligation. Paid on the spot if you choose to sell.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121722; --panel:#1b2230; --panel2:#222b3d; --gold:#c9a24b; --gold2:#e3c37a;
+  --cream:#f7f3ea; --muted:#8e99ad; --line:#2e3a52; --ok:#2e7d52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.2}
+a{color:var(--gold2);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(18,23,34,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--gold2);letter-spacing:.04em}
+.brand span{font-size:.68rem;color:var(--muted);letter-spacing:.22em;text-transform:uppercase}
+.callbtn{background:var(--gold);color:#17120a;font-weight:700;padding:10px 18px;border-radius:8px;font-size:.95rem;white-space:nowrap}
+.callbtn:hover{background:var(--gold2)}
+.hero{padding:56px 0 40px;background:
+  radial-gradient(1200px 500px at 80% -10%, rgba(201,162,75,.16), transparent 60%),
+  linear-gradient(180deg,#141a28 0%, var(--ink) 100%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:start}
+.hero h1{font-size:2.6rem;margin-bottom:14px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.lede{color:#cfd6e2;font-size:1.06rem;margin-bottom:18px;max-width:34em}
+.assure{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.assure span{border:1px solid var(--line);background:var(--panel);padding:7px 12px;border-radius:999px;font-size:.82rem;color:#d8dfeb}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.cta{background:var(--gold);color:#17120a;font-weight:700;padding:14px 22px;border-radius:10px;font-size:1rem}
+.cta:hover{background:var(--gold2)}
+.cta.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.board-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.board-head h3{font-size:1.05rem}
+.live{display:flex;align-items:center;gap:7px;font-size:.75rem;color:#9fe0b8;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(46,125,82,.25)}
+.board-list{max-height:430px;overflow-y:auto}
+.show-row{display:flex;gap:14px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:center;cursor:pointer;transition:background .15s}
+.show-row:hover{background:var(--panel2)}
+.datebox{min-width:66px;text-align:center;background:#101521;border:1px solid var(--line);border-radius:10px;padding:8px 6px}
+.datebox .mo{font-size:.68rem;letter-spacing:.18em;color:var(--gold2)}
+.datebox .dy{font-size:1.05rem;font-weight:700}
+.datebox .wk{font-size:.6rem;color:var(--muted);letter-spacing:.1em}
+.show-info h4{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600}
+.show-info p{font-size:.82rem;color:var(--muted)}
+.empty{padding:26px 16px;color:var(--muted);font-size:.92rem}
+section{padding:56px 0}
+.kicker{color:var(--gold2);letter-spacing:.24em;text-transform:uppercase;font-size:.74rem;font-weight:600;margin-bottom:10px}
+h2{font-size:2rem;margin-bottom:14px}
+.sub{color:#c6cedd;max-width:46em;margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.step .num{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#17120a;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{font-size:1.02rem;margin-bottom:8px}
+.step p{font-size:.88rem;color:#b9c2d2}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.card-top{background:linear-gradient(135deg,#1d2537,#161d2b);padding:18px;display:flex;justify-content:space-between;align-items:flex-start}
+.card h3{font-size:1.3rem}
+.badge{background:var(--gold);color:#17120a;border-radius:9px;padding:7px 10px;text-align:center;line-height:1.15}
+.badge .mo{display:block;font-size:.62rem;letter-spacing:.18em;font-weight:700}
+.badge .dy{display:block;font-weight:800;font-size:.98rem}
+.card-body{padding:16px 18px 18px;font-size:.88rem;color:#c2cad9}
+.card-body .ven{color:var(--cream);font-weight:600;margin-bottom:4px}
+.card-body .hrs{margin-top:8px;font-size:.8rem;color:var(--muted)}
+.card-cta{margin-top:14px;display:inline-block;font-weight:600;color:var(--gold2)}
+.buy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.buy{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 14px;text-align:center;font-size:.9rem;font-weight:500}
+.buy small{display:block;color:var(--muted);font-weight:400;font-size:.74rem;margin-top:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.list li{margin:0 0 12px 0;padding-left:28px;position:relative;font-size:.95rem;color:#ccd4e2}
+.list li::before{content:"✓";position:absolute;left:0;color:var(--gold2);font-weight:700}
+.faq-item{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--panel)}
+.faq-item summary{padding:14px 16px;cursor:pointer;font-weight:600;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq-item summary::after{content:"+";color:var(--gold2);font-size:1.2rem}
+.faq-item[open] summary::after{content:"x"}
+.faq-item p{padding:0 16px 14px;font-size:.9rem;color:#bcc5d5}
+.band{background:linear-gradient(135deg,#243149,#1a2233);border:1px solid var(--line);border-radius:16px;padding:34px;text-align:center}
+.band h2{margin-bottom:8px}
+.band p{color:#c6cedd;margin-bottom:18px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.84rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* detail view */
+#detail{display:none}
+.back{display:inline-block;margin:22px 0 6px;color:var(--muted);font-size:.9rem}
+.d-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start;margin-top:10px}
+.d-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.d-card .row{display:flex;gap:12px;margin-bottom:14px;font-size:.95rem}
+.d-card .row b{min-width:84px;color:var(--gold2);font-weight:600}
+iframe.map{width:100%;height:300px;border:0;border-radius:12px;background:#0e1420}
+@media(max-width:860px){
+  .hero-grid,.split,.d-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:2rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><b>The Gold Standard Roadshow</b><span>Presented by Relic Collectors</span></div>
+    <a class="callbtn" href="tel:4694053513">Call or Text 469-405-3513</a>
+  </div>
+</header>
+
+<div id="home">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Find Out What Your Coins, Gold and Jewelry Are <em>Really Worth</em>. Free. In Person. This Week.</h1>
+      <p class="lede">Our specialists travel city to city connecting families and estates with a national network of serious collectors. Bring your items to a free evaluation. Ask anything, watch how the number is reached, and decide for yourself. If you choose to sell, you are paid on the spot.</p>
+      <div class="assure">
+        <span>Free evaluation</span>
+        <span>No obligation to sell</span>
+        <span>Paid on the spot</span>
+        <span>Walk-ins welcome</span>
+        <span>5 days only in each city</span>
+      </div>
+      <div class="cta-row">
+        <a class="cta" href="sms:4694053513">Text Us to Reserve a Time</a>
+        <a class="cta ghost" href="#shows">See Upcoming Cities</a>
+      </div>
+    </div>
+    <div class="board">
+      <div class="board-head"><h3>Upcoming Events</h3><div class="live"><span class="dot"></span>Live schedule</div></div>
+      <div class="board-list" id="board"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">How it works</div>
+    <h2>Four Steps. One Visit. Zero Pressure.</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Find your city</h3><p>Check the schedule below. Each stop runs Tuesday through Saturday only, then we move on.</p></div>
+      <div class="step"><div class="num">2</div><h3>Bring your items and ID</h3><p>Coins, gold, silver, jewelry, watches, currency and collectibles. Bring it all, even what you think is junk.</p></div>
+      <div class="step"><div class="num">3</div><h3>Watch the evaluation</h3><p>A specialist examines your items in front of you and explains exactly what drives the value.</p></div>
+      <div class="step"><div class="num">4</div><h3>Decide for yourself</h3><p>Take the offer and get paid before you leave, or take your items home. Either way the evaluation costs nothing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="shows" style="padding-top:20px">
+  <div class="wrap">
+    <div class="kicker">Event schedule</div>
+    <h2>Where We Will Be Next</h2>
+    <p class="sub">Each event runs Tuesday to Friday 10:00 AM to 6:00 PM and Saturday 10:00 AM to 3:00 PM. Walk in any time or call ahead to skip the wait.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">What we evaluate</div>
+    <h2>Bring More Than You Think Is Valuable</h2>
+    <p class="sub">The most common sentence we hear is "I had no idea that was worth anything." Our specialists know what collectors are paying for right now.</p>
+    <div class="buy-grid">
+      <div class="buy">Gold and Silver<small>Coins, bars, scrap, dental, broken pieces</small></div>
+      <div class="buy">Coins and Currency<small>Collections, key dates, paper money</small></div>
+      <div class="buy">Jewelry<small>Fine, estate, broken, single earrings</small></div>
+      <div class="buy">Watches<small>Luxury, vintage, pocket, running or not</small></div>
+      <div class="buy">Bullion<small>Rounds, bars, proof and mint sets</small></div>
+      <div class="buy">Collectibles<small>War memorabilia, cards, antiques</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="kicker">Why sellers choose us</div>
+      <h2>The Evaluation Is Free. The Decision Is Yours.</h2>
+      <ul class="list">
+        <li><b>You see everything.</b> Testing and weighing happen in front of you, with every step explained.</li>
+        <li><b>No obligation, ever.</b> Most visitors come to learn what they have. Selling is optional.</li>
+        <li><b>Paid before you leave.</b> Accept an offer and payment is issued on the spot.</li>
+        <li><b>A real collector network.</b> Your items are matched to collectors who want them, which is why we can pay strong prices.</li>
+        <li><b>Five days only.</b> When the show leaves your city, the next chance may be months away.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker">What to bring</div>
+      <h2>Your Checklist</h2>
+      <ul class="list">
+        <li>A valid photo ID. Required for every evaluation.</li>
+        <li>Everything you are curious about, even damaged or incomplete items.</li>
+        <li>Any paperwork, boxes or certificates you have. Helpful but not required.</li>
+        <li>Questions. The specialists enjoy explaining what they find.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="kicker">Common questions</div>
+    <h2>Before You Visit</h2>
+    <details class="faq-item"><summary>Does the evaluation really cost nothing?</summary><p>Yes. The evaluation is free and there is no fee of any kind, whether you sell or not.</p></details>
+    <details class="faq-item"><summary>Do I need an appointment?</summary><p>No. Walk-ins are welcome during event hours. Calling or texting ahead can shorten your wait.</p></details>
+    <details class="faq-item"><summary>I already got an offer somewhere else. Should I still come?</summary><p>Yes. A second opinion costs you nothing, and sellers are often surprised by the difference.</p></details>
+    <details class="faq-item"><summary>What if my items are broken or incomplete?</summary><p>Bring them. Broken jewelry, single earrings, stopped watches and damaged coins are evaluated every day.</p></details>
+    <details class="faq-item"><summary>How do I get paid if I sell?</summary><p>On the spot, before you leave the event.</p></details>
+    <details class="faq-item"><summary>How long does a visit take?</summary><p>Most visits take 15 to 30 minutes depending on how much you bring.</p></details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <h2>Not Sure If It Is Worth Bringing In?</h2>
+      <p>Call or text a photo and we will tell you before you make the trip.</p>
+      <a class="cta" href="sms:4694053513">Text a Photo to 469-405-3513</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div id="detail" class="wrap"></div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b style="color:var(--gold2)">The Gold Standard Roadshow</b><br>
+      Presented by Relic Collectors<br>
+      Call or text: <a href="tel:4694053513">469-405-3513</a>
+    </div>
+    <div style="max-width:420px">
+      Relic Collectors connects families and estates with a national network of collectors of coins, precious metals, jewelry, watches and fine collectibles. Evaluations are free and carry no obligation.
+    </div>
+  </div>
+</footer>
+
+<script>
+const PHONE_LINK = 'tel:4694053513';
+const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const HOURS = ['Tuesday to Friday: 10:00 AM to 6:00 PM','Saturday: 10:00 AM to 3:00 PM'];
+
+function parseISO(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function fmtRange(a,b){
+  const s=parseISO(a), e=parseISO(b);
+  const sm=s.toLocaleString('en-US',{month:'long'}), em=e.toLocaleString('en-US',{month:'long'});
+  return sm===em ? `${sm} ${s.getDate()} to ${e.getDate()}, ${e.getFullYear()}`
+                 : `${sm} ${s.getDate()} to ${em} ${e.getDate()}, ${e.getFullYear()}`;
+}
+function valid(s){
+  try{
+    if(!s.city || !s.venue || !s.address || !s.start || !s.end) return false;
+    const st=parseISO(s.start), en=parseISO(s.end);
+    if(isNaN(st)||isNaN(en)||en<st) return false;
+    const today=new Date(); today.setHours(0,0,0,0);
+    if(en<today) return false;                      // ended shows never render
+    if((st-today)/(864e5)>180) return false;        // absurd future dates never render
+    return true;
+  }catch(e){ return false; }
+}
+
+let SHOWS=[];
+fetch('shows.json?v='+Date.now()).then(r=>r.json()).then(data=>{
+  SHOWS=(data.shows||[]).filter(valid).sort((a,b)=>a.start.localeCompare(b.start));
+  renderBoard(); renderCards(); route();
+}).catch(()=>{ renderBoard(); renderCards(); });
+
+function renderBoard(){
+  const el=document.getElementById('board');
+  if(!SHOWS.length){ el.innerHTML='<div class="empty">New cities are being scheduled now. Call or text 469-405-3513 and we will tell you when we are coming to your area.</div>'; return; }
+  el.innerHTML=SHOWS.map(s=>{
+    const st=parseISO(s.start), en=parseISO(s.end);
+    return `<div class="show-row" onclick="go('${s.slug}')">
+      <div class="datebox"><div class="mo">${MONTHS[st.getMonth()]}</div><div class="dy">${String(st.getDate()).padStart(2,'0')}-${String(en.getDate()).padStart(2,'0')}</div><div class="wk">TUE - SAT</div></div>
+      <div class="show-info"><h4>${s.city}, ${s.state}</h4><p>${s.venue}</p><p>10:00 AM to 6:00 PM</p></div>
+    </div>`;
+  }).join('');
+}
+
+function renderCards(){
+  const el=document.getElementById('cards');
+  if(!SHOWS.length){ el.innerHTML='<p class="sub">New cities are being scheduled now. Check back soon or text 469-405-3513.</p>'; return; }
+  el.innerHTML=SHOWS.map(s=>{
+    const st=parseISO(s.start), en=parseISO(s.end);
+    return `<div class="card" onclick="go('${s.slug}')">
+      <div class="card-top"><h3>${s.city}, ${s.state}</h3>
+        <div class="badge"><span class="mo">${MONTHS[st.getMonth()]}</span><span class="dy">${st.getDate()}-${en.getDate()}</span></div></div>
+      <div class="card-body"><div class="ven">${s.venue}</div>${s.address}
+        <div class="hrs">Tue to Fri 10 to 6 · Sat 10 to 3</div>
+        <span class="card-cta">Event details →</span></div>
+    </div>`;
+  }).join('');
+}
+
+function go(slug){ location.hash='#/show/'+slug; }
+
+function route(){
+  const m=location.hash.match(/^#\/show\/(.+)$/);
+  const home=document.getElementById('home'), det=document.getElementById('detail');
+  if(!m){ home.style.display=''; det.style.display='none'; return; }
+  const s=SHOWS.find(x=>x.slug===m[1]);
+  if(!s){ location.hash=''; return; }
+  home.style.display='none'; det.style.display='block';
+  const q=encodeURIComponent(s.venue+', '+s.address);
+  det.innerHTML=`
+    <a class="back" href="#" onclick="location.hash='';return false;">← All events</a>
+    <h1 style="font-size:2.1rem">Sell Gold, Silver, Coins and Jewelry in ${s.city}, ${s.state}</h1>
+    <p class="lede" style="margin-top:8px">Free in-person evaluations, ${fmtRange(s.start,s.end)}. No obligation. Paid on the spot if you choose to sell.</p>
+    <div class="d-grid">
+      <div class="d-card">
+        <div class="row"><b>Venue</b><span>${s.venue}</span></div>
+        <div class="row"><b>Address</b><span>${s.address}</span></div>
+        <div class="row"><b>Dates</b><span>${fmtRange(s.start,s.end)}</span></div>
+        <div class="row"><b>Hours</b><span>${HOURS[0]}<br>${HOURS[1]}</span></div>
+        <div class="row"><b>Bring</b><span>Your items and a valid photo ID</span></div>
+        <div class="cta-row" style="margin-top:16px">
+          <a class="cta" href="${PHONE_LINK}">Call or Text 469-405-3513</a>
+          <a class="cta ghost" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=${q}&output=embed"></iframe>
+    </div>`;
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+</script>
+</body>
+</html>
