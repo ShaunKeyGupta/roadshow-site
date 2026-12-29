@@ -98,7 +98,30 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 .d-card .row{display:flex;gap:12px;margin-bottom:14px;font-size:.95rem}
 .d-card .row b{min-width:84px;color:var(--gold2);font-weight:600}
 iframe.map{width:100%;height:300px;border:0;border-radius:12px;background:#0e1420}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.find{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:center}
+.find img{width:100%;height:270px;object-fit:contain;background:#fff;padding:10px;box-sizing:border-box}
+.find .cap{padding:14px 16px;font-size:.87rem;color:#c2cad9}
+.find .cap b{display:block;color:var(--cream);margin-bottom:4px}
+.find .val{display:block;color:var(--gold2);font-weight:700;margin-top:6px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cat img{width:100%;height:170px;object-fit:cover;background:#fff}
+.cat .bd{padding:16px 18px 18px}
+.cat h3{font-size:1.08rem;margin-bottom:6px}
+.cat p{font-size:.86rem;color:#b9c2d2}
+.cat ul{margin:10px 0 0 18px;font-size:.84rem;color:#b9c2d2}
+.cat li{margin-bottom:4px}
+.vtab{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vtab th,.vtab td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.92rem}
+.vtab th{color:var(--gold2);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.vtab td b{color:var(--cream)}
+.vtab .w{color:var(--gold2);font-weight:700;white-space:nowrap}
+.nobuy{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.nobuy span{border:1px solid var(--line);background:#161c29;color:#9aa5b8;padding:6px 12px;border-radius:999px;font-size:.8rem}
 @media(max-width:860px){
+  .finds{grid-template-columns:1fr}
+  .vtab th,.vtab td{padding:10px 10px}
   .hero-grid,.split,.d-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .hero h1{font-size:2rem}
@@ -151,6 +174,41 @@ iframe.map{width:100%;height:300px;border:0;border-radius:12px;background:#0e142
   </div>
 </section>
 
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="kicker">What items like these are worth</div>
+    <h2>Six Figures Can Hide in a Coffee Can</h2>
+    <p class="sub">Items like these turn up at kitchen tables and in estate boxes, not just in vaults. You will not know what yours is until a specialist looks, and the look is free.</p>
+    <div class="finds">
+      <div class="find">
+        <img src="img/1870cc-double-eagle.png" alt="1870-CC twenty dollar gold double eagle graded PCGS XF45" loading="lazy">
+        <div class="cap"><b>1870-CC $20 Liberty Double Eagle, PCGS XF45</b>The first double eagle struck at Carson City.<span class="val">A six figure coin in any grade</span></div>
+      </div>
+      <div class="find">
+        <img src="img/1888-eagle-proof.png" alt="1888 ten dollar gold eagle graded NGC PF65 Ultra Cameo" loading="lazy">
+        <div class="cap"><b>1888 $10 Liberty, NGC PF65 Ultra Cameo</b>A proof striking with a tiny surviving population.<span class="val">Guide value $225,000</span></div>
+      </div>
+      <div class="find">
+        <img src="img/jm-silver-bar.png" alt="Johnson Matthey 1000 ounce poured silver bar, .999 fine" loading="lazy">
+        <div class="cap"><b>Johnson Matthey 1,000 oz Silver Bar, .999 Fine</b>Poured decades ago, worth a serious check today.<span class="val">Five figures of silver in one bar</span></div>
+      </div>
+    </div>
+    <div style="margin-top:34px">
+      <h3 style="font-size:1.3rem;margin-bottom:12px">The Junk Drawer Test</h3>
+      <table class="vtab">
+        <tr><th>If you find this</th><th>It could be worth</th></tr>
+        <tr><td><b>1909-S VDB Lincoln cent</b> (tiny VDB under the wheat stalks)</td><td class="w">$700 and up, even worn</td></tr>
+        <tr><td><b>1943 cent that does NOT stick to a magnet</b> (the steel ones stick, the copper error does not)</td><td class="w">Six figures</td></tr>
+        <tr><td><b>1916-D Mercury dime</b> (small D on the back, by the olive branch)</td><td class="w">$1,000 and up, even heavily worn</td></tr>
+        <tr><td><b>1889-CC Morgan dollar</b> (CC mint mark under the eagle)</td><td class="w">Hundreds and up, even worn</td></tr>
+        <tr><td><b>1893-S Morgan dollar</b></td><td class="w">Thousands and up, even worn</td></tr>
+        <tr><td><b>Any dime, quarter or half dollar dated 1964 or earlier</b></td><td class="w">Many times face value in silver alone</td></tr>
+      </table>
+      <p class="sub" style="margin-top:12px;font-size:.85rem">Condition decides the final number, which is exactly what the free evaluation tells you. Certified coins in PCGS or NGC holders often bring 20 to 500 percent more, so never clean a coin before bringing it in.</p>
+    </div>
+  </div>
+</section>
+
 <section id="shows" style="padding-top:20px">
   <div class="wrap">
     <div class="kicker">Event schedule</div>
@@ -165,13 +223,65 @@ iframe.map{width:100%;height:300px;border:0;border-radius:12px;background:#0e142
     <div class="kicker">What we evaluate</div>
     <h2>Bring More Than You Think Is Valuable</h2>
     <p class="sub">The most common sentence we hear is "I had no idea that was worth anything." Our specialists know what collectors are paying for right now.</p>
-    <div class="buy-grid">
-      <div class="buy">Gold and Silver<small>Coins, bars, scrap, dental, broken pieces</small></div>
-      <div class="buy">Coins and Currency<small>Collections, key dates, paper money</small></div>
-      <div class="buy">Jewelry<small>Fine, estate, broken, single earrings</small></div>
-      <div class="buy">Watches<small>Luxury, vintage, pocket, running or not</small></div>
-      <div class="buy">Bullion<small>Rounds, bars, proof and mint sets</small></div>
-      <div class="buy">Collectibles<small>War memorabilia, cards, antiques</small></div>
+    <div class="cats">
+      <div class="cat">
+        <img src="https://bidgoldstandard.com/images/lot-1889cc-morgan.webp" alt="1889-CC Morgan silver dollar" loading="lazy">
+        <div class="bd"><h3>Coins and Currency</h3>
+          <p>Key dates, Carson City Morgans, errors and overdates, pre-1965 silver coinage, old paper money. Graded or raw, one coin or a whole collection.</p>
+          <ul><li>Dimes, quarters and halves from 1964 or earlier are 90 percent silver</li><li>Morgan and Peace dollars, 1935 and older</li><li>Never clean a coin, it can cut the value sharply</li></ul>
+        </div>
+      </div>
+      <div class="cat">
+        <img src="https://bidgoldstandard.com/images/lot-1855o-double-eagle.webp" alt="1855-O twenty dollar gold double eagle" loading="lazy">
+        <div class="bd"><h3>Gold and Silver Bullion</h3>
+          <p>Investment metals paid at top rates, checked and weighed in front of you.</p>
+          <ul><li>Gold Eagles, Buffaloes and Maples</li><li>Silver bars of any size, 1 oz to 1,000 oz</li><li>Rounds, plus platinum and palladium</li></ul>
+        </div>
+      </div>
+      <div class="cat">
+        <div class="bd"><h3>Jewelry</h3>
+          <p>Any condition. Broken pieces, missing stones and tangled chains are all welcome.</p>
+          <ul><li>All gold karats: 10k, 14k, 18k, 22k, 24k</li><li>Signed pieces such as Tiffany and Cartier</li><li>Native American turquoise and silver</li><li>Dental gold and scrap gold</li></ul>
+        </div>
+      </div>
+      <div class="cat">
+        <div class="bd"><h3>Watches</h3>
+          <p>Wristwatches and pocket watches, running or not.</p>
+          <ul><li>Rolex, Omega, Patek Philippe</li><li>Any solid 14k or 18k gold watch</li><li>Railroad grade pocket watches</li></ul>
+        </div>
+      </div>
+      <div class="cat">
+        <div class="bd"><h3>Sterling Silver Tableware</h3>
+          <p>Look for "Sterling" or "925" stamped on the bottom.</p>
+          <ul><li>Flatware sets, forks, spoons, silver knives</li><li>Tea sets, trays and serving bowls</li><li>Wallace, Gorham, Towle and other top makers</li></ul>
+        </div>
+      </div>
+      <div class="cat">
+        <div class="bd"><h3>Vintage Comic Books, 1938 to 1970</h3>
+          <p>Golden Age and Silver Age only. Check the cover price: 10, 12 or 15 cents means it is old enough.</p>
+          <ul><li>Number 1 issues and first appearances</li><li>Early Spider-Man, Batman, Superman, X-Men</li><li>Graded "slabs" bring the strongest money</li></ul>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:34px">
+      <h3 style="font-size:1.25rem;margin-bottom:6px">Save Yourself a Trip: What We Do Not Buy</h3>
+      <p class="sub" style="margin-bottom:0;font-size:.9rem">We would rather tell you now than waste your afternoon.</p>
+      <div class="nobuy">
+        <span>Gold plated or gold filled (GP, GF, HGE)</span>
+        <span>Costume jewelry</span>
+        <span>Silver plate (EPNS, EP, Quadruple Plate)</span>
+        <span>Stainless flatware</span>
+        <span>Everyday coins dated after 1964</span>
+        <span>Common wheat cents</span>
+        <span>Comics after 1970</span>
+        <span>Fashion watches and smartwatches</span>
+        <span>Furniture</span>
+        <span>Paintings and prints</span>
+        <span>China, crystal and glassware</span>
+        <span>Toys, sports cards, stamps</span>
+        <span>Electronics</span>
+      </div>
+      <p class="sub" style="margin-top:14px;font-size:.9rem">Not sure which side your item lands on? Text a photo to <a href="sms:4694053513">469-405-3513</a> and we will tell you in minutes.</p>
     </div>
   </div>
 </section>
