@@ -123,6 +123,17 @@ iframe.map{width:100%;height:300px;border:0;border-radius:12px;background:#0e142
 .st.hot{color:#ffd98a;font-weight:700}
 .stickybar{position:fixed;bottom:0;left:0;right:0;display:none;z-index:70;background:rgba(18,23,34,.97);border-top:1px solid var(--line);padding:10px 12px;gap:10px;backdrop-filter:blur(6px)}
 .stickybar a{flex:1;text-align:center;padding:12px 8px;font-size:.95rem}
+.frm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.frm label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.frm input[type=text],.frm input[type=tel],.frm input[type=email]{width:100%;box-sizing:border-box;background:#101521;border:1px solid var(--line);border-radius:8px;color:var(--cream);padding:11px 12px;font-size:1rem;font-family:'Inter',sans-serif}
+.frm input:focus{outline:none;border-color:var(--gold)}
+.frm .full{grid-column:1 / -1}
+.chks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chks label{display:flex;align-items:center;gap:8px;font-size:.85rem;color:#c2cad9;background:#101521;border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;margin:0}
+.chks input{accent-color:var(--gold)}
+.frm button{grid-column:1 / -1;background:var(--gold);color:#17120a;font-weight:700;padding:14px;border:0;border-radius:10px;font-size:1.05rem;cursor:pointer;font-family:'Inter',sans-serif}
+.frm button:hover{background:var(--gold2)}
+.frm-err{display:none;grid-column:1 / -1;color:#ff9d9d;font-size:.85rem}
 @media(max-width:860px){
   .finds{grid-template-columns:1fr}
   .vtab th,.vtab td{padding:10px 10px}
@@ -480,10 +491,60 @@ function route(){
       </div>
       <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=${q}&output=embed"></iframe>
+    </div>
+    <div class="d-card" style="margin-top:22px;max-width:760px">
+      <h3 style="font-size:1.35rem;margin-bottom:4px">Reserve Your Spot in ${s.city}</h3>
+      <p style="font-size:.88rem;color:#b9c2d2">Thirty seconds now, no waiting at the event. A team member will text you to confirm your time.</p>
+      <form class="frm" method="POST" action="https://crm.zoho.com/crm/WebToLeadForm" name="WebToLeads5965176000095894001" accept-charset="UTF-8" onsubmit="return rsv(this)">
+        <input type="hidden" name="xnQsjsdp" value="ea75f77ad56297819bb63f9a8da090f05048ea2d7dda3fefc3cfbab49644f008">
+        <input type="hidden" name="xmIwtLD" value="2426ea17b7f554f6904c9e11bea212982137677132f1988c1d74750e637b8be48297f3afde6bb9c71858daad12e2eebe">
+        <input type="hidden" name="actionType" value="TGVhZHM=">
+        <input type="hidden" name="returnURL" value="https://reliccollectors.com/thanks.html">
+        <input type="text" name="aG9uZXlwb3Q" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="LEADCF404" value="${s.city}">
+        <input type="hidden" name="Lead Source" value="Website">
+        <input type="hidden" name="LEADCF183" value="Website Form">
+        <div><label>First name</label><input type="text" name="First Name" maxlength="40" autocomplete="given-name"></div>
+        <div><label>Last name</label><input type="text" name="Last Name" maxlength="80" autocomplete="family-name"></div>
+        <div><label>Mobile phone</label><input type="tel" name="Phone" maxlength="30" autocomplete="tel"></div>
+        <div><label>Email</label><input type="email" name="Email" maxlength="100" autocomplete="email"></div>
+        <div class="full"><label>What are you bringing? Check all that apply</label>
+          <div class="chks">
+            <label><input type="checkbox" value=".999 Fine Gold, Silver, &amp; Platinum">Gold and silver bullion</label>
+            <label><input type="checkbox" value="US &amp; Foreign Coins pre-1970">Coins, pre-1970</label>
+            <label><input type="checkbox" value="All Gold Coins">Gold coins</label>
+            <label><input type="checkbox" value="Gold, Silver, &amp; Platinum Jewelry">Gold or silver jewelry</label>
+            <label><input type="checkbox" value="Watches &amp; Clocks">Watches</label>
+            <label><input type="checkbox" value="Sterling Flatware &amp; Tea Sets">Sterling flatware or tea sets</label>
+            <label><input type="checkbox" value="US Paper Currency pre-1934">Old paper money</label>
+            <label><input type="checkbox" value="Other">Something else</label>
+          </div>
+        </div>
+        <div class="frm-err"></div>
+        <button type="submit">Reserve My Spot</button>
+      </form>
     </div>`;
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
+
+function rsv(f){
+  const err = f.querySelector('.frm-err');
+  const show = m => { err.textContent = m; err.style.display = 'block'; return false; };
+  f.querySelectorAll('input[name="LEADCF176"]').forEach(e => e.remove());
+  if(!f['Last Name'].value.trim()) return show('Please enter your last name.');
+  if(!f['Phone'].value.trim() && !f['Email'].value.trim()) return show('Please enter a phone number or an email so we can confirm your time.');
+  const checked = f.querySelectorAll('.chks input:checked');
+  if(!checked.length) return show('Please check at least one item type, or "Something else".');
+  checked.forEach(c => {
+    const h = document.createElement('input');
+    h.type = 'hidden'; h.name = 'LEADCF176'; h.value = c.value;
+    f.appendChild(h);
+  });
+  err.style.display = 'none';
+  const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Reserving...';
+  return true;
+}
 </script>
 </body>
 </html>
